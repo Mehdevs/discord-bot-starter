@@ -22,7 +22,6 @@ services:
     profiles: ['tools']
     env_file: .env
     command: ['node', 'dist/deploy-commands.js']
-    depends_on: []
 
 volumes:
   bot-data:
