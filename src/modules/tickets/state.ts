@@ -112,7 +112,7 @@ export class TicketRepository {
     const status = nextStatus(ticket.status, action);
     const closing = status === 'closed';
     const reopening = action === 'reopen';
-    this.db
+    const { changes } = this.db
       .prepare(
         `UPDATE tickets SET status = ?,
            closed_at = CASE WHEN ? THEN ? WHEN ? THEN NULL ELSE closed_at END,
@@ -120,8 +120,8 @@ export class TicketRepository {
          WHERE id = ? AND status = ?`,
       )
       .run(status, closing ? 1 : 0, now, reopening ? 1 : 0, closing ? 1 : 0, actorId, reopening ? 1 : 0, ticket.id, ticket.status);
-    const updated = this.getById(ticket.id);
-    if (!updated || updated.status !== status) throw new InvalidTicketTransition(ticket.status, action);
+    const updated = changes ? this.getById(ticket.id) : null;
+    if (!updated) throw new InvalidTicketTransition(ticket.status, action);
     return updated;
   }
 }
