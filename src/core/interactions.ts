@@ -1,3 +1,4 @@
+import { isModuleEnabled } from '../config/guild.js';
 import { MessageFlags, type Interaction, type InteractionReplyOptions, type RepliableInteraction } from 'discord.js';
 import { formatDuration } from './duration.js';
 import { commandContext } from './context.js';
@@ -22,7 +23,7 @@ function ephemeral(content: string): InteractionReplyOptions {
 }
 
 function moduleEnabled(cctx: CommandContext, module: ModuleId): boolean {
-  return module === 'core' || cctx.config.modules[module];
+  return isModuleEnabled(cctx.config, module);
 }
 
 export function createInteractionHandler(registry: Registry, ctx: BotContext) {

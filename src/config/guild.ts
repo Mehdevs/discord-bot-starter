@@ -15,6 +15,10 @@ export const MODULE_NAMES = [
 
 export type ModuleName = (typeof MODULE_NAMES)[number];
 
+export function isToggleableModule(name: string): name is ModuleName {
+  return (MODULE_NAMES as readonly string[]).includes(name);
+}
+
 const snowflake = z.string().regex(/^\d{17,20}$/);
 const channel = snowflake.nullable().default(null);
 
@@ -122,6 +126,10 @@ export function deepMerge<T>(base: T, patch: DeepPartial<T>): T {
 export function parseGuildConfig(raw: unknown): GuildConfig {
   const result = guildConfigSchema.safeParse(raw);
   return result.success ? result.data : defaultGuildConfig();
+}
+
+export function isModuleEnabled(config: GuildConfig, module: string): boolean {
+  return isToggleableModule(module) ? config.modules[module] : true;
 }
 
 export function applyGuildConfigPatch(current: GuildConfig, patch: DeepPartial<GuildConfig>): GuildConfig {

@@ -63,7 +63,7 @@ export interface BotEvent<K extends keyof ClientEvents> {
 
 export type AnyBotEvent = { [K in keyof ClientEvents]: BotEvent<K> }[keyof ClientEvents];
 
-export type ModuleId = ModuleName | 'core';
+export type ModuleId = ModuleName | 'core' | (string & {});
 
 export interface BotModule {
   name: ModuleId;

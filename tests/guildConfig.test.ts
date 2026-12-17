@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { applyGuildConfigPatch, deepMerge, defaultGuildConfig, parseGuildConfig } from '../src/config/guild.js';
+import {
+  applyGuildConfigPatch,
+  deepMerge,
+  defaultGuildConfig,
+  isModuleEnabled,
+  parseGuildConfig,
+} from '../src/config/guild.js';
 import { GuildSettingsService } from '../src/db/guildSettings.js';
 import { GUILD_ID, memoryDb } from './helpers.js';
 
@@ -31,6 +37,13 @@ describe('guild config schema', () => {
     expect(parsed.modules.polls).toBe(false);
     expect(parsed.modules.moderation).toBe(true);
     expect(parsed.welcome.message).toContain('{user}');
+  });
+
+  it('treats core and third-party modules as always enabled', () => {
+    const config = applyGuildConfigPatch(defaultGuildConfig(), { modules: { polls: false } });
+    expect(isModuleEnabled(config, 'polls')).toBe(false);
+    expect(isModuleEnabled(config, 'core')).toBe(true);
+    expect(isModuleEnabled(config, 'my-custom-module')).toBe(true);
   });
 
   it('falls back to defaults on corrupted payloads', () => {

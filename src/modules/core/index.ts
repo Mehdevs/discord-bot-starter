@@ -1,5 +1,5 @@
 import { MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
-import { MODULE_NAMES, type ModuleName } from '../../config/guild.js';
+import { isModuleEnabled, MODULE_NAMES, type ModuleName } from '../../config/guild.js';
 import { COLORS, embed } from '../../core/discord.js';
 import { defineModule, type SlashCommand } from '../../core/types.js';
 import { localize, type Locale } from '../../i18n/index.js';
@@ -20,7 +20,7 @@ const help: SlashCommand = {
   async execute(interaction, ctx) {
     const byModule = new Map<string, string[]>();
     for (const command of ctx.registry.commands.values()) {
-      if (command.module !== 'core' && !ctx.config.modules[command.module]) continue;
+      if (!isModuleEnabled(ctx.config, command.module)) continue;
       const json = command.data.toJSON();
       const description = (ctx.locale === 'fr' && json.description_localizations?.fr) || json.description;
       const list = byModule.get(command.module) ?? [];
