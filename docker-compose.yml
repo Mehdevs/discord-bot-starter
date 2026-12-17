@@ -1,0 +1,28 @@
+services:
+  bot:
+    build: .
+    image: discord-bot-starter:latest
+    container_name: discord-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /app/data/bot.sqlite
+    volumes:
+      - bot-data:/app/data
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+  deploy-commands:
+    image: discord-bot-starter:latest
+    profiles: ['tools']
+    env_file: .env
+    command: ['node', 'dist/deploy-commands.js']
+    depends_on: []
+
+volumes:
+  bot-data:

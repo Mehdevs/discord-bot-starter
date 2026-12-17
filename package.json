@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "check": "npm run typecheck && npm run lint && npm test",
+    "deploy:dry": "tsx src/deploy-commands.ts --dry-run"
   },
   "keywords": [
     "discord",
@@ -45,6 +46,6 @@
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=20.11"
+    "node": ">=22.12"
   }
 }
